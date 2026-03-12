@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Muskan ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:50px;
+}
+
+.heart-btn{
+font-size:35px;
+background:#ff3b5c;
+border:none;
+padding:18px 26px;
+border-radius:50%;
+cursor:pointer;
+color:white;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.quiz input{
+width:70%;
+padding:12px;
+margin:12px;
+border-radius:8px;
+border:none;
+}
+
+#msgIcon{
+position:fixed;
+top:15px;
+right:20px;
+font-size:28px;
+cursor:pointer;
+}
+
+#messageBox{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:350px;
+background:white;
+color:black;
+border-radius:12px;
+padding:20px;
+display:none;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+text-align:left;
+}
+
+#closeMsg{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+font-size:20px;
+}
+
+#cake{
+font-size:160px;
+cursor:pointer;
+transition:0.3s;
+display:inline-block;
+}
+
+#romanticMsg{
+max-width:700px;
+margin:auto;
+font-size:19px;
+line-height:1.7;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="msgIcon" onclick="openMessages()">📩</div>
+
+<div id="messageBox">
+<div id="closeMsg" onclick="closeMessages()">❌</div>
+<h3>Saved Answers</h3>
+<div id="savedAnswers">No answers yet</div>
+</div>
+
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<h1>🎉 Happy Birthday Muskan 🎉</h1>
+
+<p>You are the most beautiful part of my life ❤️</p>
+
+<br><br>
+
+<button class="heart-btn" onclick="startQuiz()">❤️</button>
+
+</div>
+
+
+
+<!-- QUIZ -->
+
+<div class="page" id="quizPage">
+
+<h2>Little Love Quiz ❤️</h2>
+
+<p>1. Why you choose me?</p>
+<input id="q1">
+
+<p>2. What do you think why I chose you?</p>
+<input id="q2">
+
+<p>3. If I am not in your life who will be there?</p>
+<input id="q3">
+
+<br><br>
+
+<button onclick="submitQuiz()">Submit</button>
+
+<h2 id="marks"></h2>
+
+<div id="nextBtn" style="display:none">
+<br>
+<button class="heart-btn" onclick="openCake()">❤️</button>
+</div>
+
+</div>
+
+
+
+<!-- CAKE PAGE -->
+
+<div class="page" id="cakePage">
+
+<audio autoplay loop>
+<source src="https://www.myinstants.com/media/sounds/happy-birthday-to-you.mp3">
+</audio>
+
+<h2>Tap the Cake 🎂</h2>
+
+<br><br>
+
+<div id="cake" onclick="tapCake()">🎂</div>
+
+<div id="romanticMsg">
+
+<p>
+
+When we first met at tuition, we hardly even talked to each other.  
+We were just two people sitting in the same place, living our own moments.
+
+Then slowly things started changing…  
+Walking together, going to the library, spending time in the same place became beautiful memories for me.
+
+Every time I saw you, my day felt better.  
+Your smile, your way of talking made me admire you more and more.
+
+From strangers in the same tuition class to someone who means so much to me today — this journey feels really special.
+
+Meeting you has been one of the most beautiful experiences in my life.
+
+You are truly someone special to me, Muskan ❤️
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function startQuiz(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("quizPage").classList.add("active");
+}
+
+
+function submitQuiz(){
+
+let q1=document.getElementById("q1").value;
+let q2=document.getElementById("q2").value;
+let q3=document.getElementById("q3").value;
+
+let score=0;
+
+if(q1.split(" ").length>5) score+=5;
+if(q2.split(" ").length>5) score+=5;
+if(q3.split(" ").length>5) score+=5;
+
+document.getElementById("marks").innerHTML="Your Score: "+score+" / 15 ❤️";
+
+let answers=
+"<p><b>1:</b> "+q1+"</p>"+
+"<p><b>2:</b> "+q2+"</p>"+
+"<p><b>3:</b> "+q3+"</p>";
+
+localStorage.setItem("muskanQuiz",answers);
+
+setTimeout(()=>{
+document.getElementById("nextBtn").style.display="block";
+},500)
+
+}
+
+
+
+function openMessages(){
+
+let data=localStorage.getItem("muskanQuiz");
+
+if(data){
+document.getElementById("savedAnswers").innerHTML=data;
+}else{
+document.getElementById("savedAnswers").innerHTML="No answers yet";
+}
+
+document.getElementById("messageBox").style.display="block";
+}
+
+
+function closeMessages(){
+document.getElementById("messageBox").style.display="none";
+}
+
+
+
+function openCake(){
+document.getElementById("quizPage").classList.remove("active");
+document.getElementById("cakePage").classList.add("active");
+}
+
+
+
+let cakeClick=0;
+
+function tapCake(){
+
+cakeClick++;
+
+let cake=document.getElementById("cake");
+
+cake.style.transform="scale("+(1-(cakeClick*0.3))+")";
+
+if(cakeClick>=3){
+cake.style.display="none";
+document.getElementById("romanticMsg").style.display="block";
+}
+
+}
+
+</script>
+
+</body>
+</html>
